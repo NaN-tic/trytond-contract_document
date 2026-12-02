@@ -164,7 +164,7 @@ class Contract(metaclass=PoolMeta):
         line = ContractLine.__table__()
         result = {}
         contract_ids = [c.id for c in contracts]
-        for sub_ids in grouped_slice(contract_ids):
+        for sub_ids in grouped_slice(contract_ids, count=1000):
             where = reduce_ids(line.contract, sub_ids)
             cursor.execute(*line.select(line.contract,
                     Max(line.contract_end_date),
