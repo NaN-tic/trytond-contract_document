@@ -447,6 +447,22 @@ class ContractBaseParty(sequence_ordered(), ModelSQL, ModelView):
     party = fields.Many2One('contract.document.party', 'Party Text',
         required=True, ondelete='RESTRICT')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.base:
+            parts.append(self.base.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('party.rec_name', *clause[1:]),
+            ('base.rec_name', *clause[1:]),
+            ]
+
 
 class ContractBaseAppearance(sequence_ordered(), ModelSQL, ModelView):
     'Contract Base Appearance Text'
@@ -457,6 +473,22 @@ class ContractBaseAppearance(sequence_ordered(), ModelSQL, ModelView):
     appearance = fields.Many2One('contract.document.appearance',
         'Appearance Text', required=True, ondelete='RESTRICT')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.base:
+            parts.append(self.base.rec_name)
+        if self.appearance:
+            parts.append(self.appearance.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('base.rec_name', *clause[1:]),
+            ('appearance.rec_name', *clause[1:]),
+            ]
+
 
 class ContractBaseStatement(sequence_ordered(), ModelSQL, ModelView):
     'Contract Base Statement'
@@ -466,6 +498,22 @@ class ContractBaseStatement(sequence_ordered(), ModelSQL, ModelView):
         ondelete='CASCADE')
     statement = fields.Many2One('contract.document.manifest', 'Statement',
         required=True, ondelete='RESTRICT')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.base:
+            parts.append(self.base.rec_name)
+        if self.statement:
+            parts.append(self.statement.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('base.rec_name', *clause[1:]),
+            ('statement.rec_name', *clause[1:]),
+            ]
 
 
 class ContractBaseClause(sequence_ordered(), ModelSQL, ModelView):
@@ -478,6 +526,22 @@ class ContractBaseClause(sequence_ordered(), ModelSQL, ModelView):
         required=True, ondelete='RESTRICT', domain=[
             ('parent', '=', None),
             ])
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.base:
+            parts.append(self.base.rec_name)
+        if self.clause:
+            parts.append(self.clause.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('base.rec_name', *clause[1:]),
+            ('clause.rec_name', *clause[1:]),
+            ]
 
 
 class ContractManifest(
