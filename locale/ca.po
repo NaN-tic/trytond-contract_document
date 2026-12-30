@@ -781,3 +781,87 @@ msgstr "Reunits"
 msgctxt "view:contract.generate.start:"
 msgid "Statements"
 msgstr "Manifestacions"
+
+msgctxt "model:contract.document.appearance,string:"
+msgid "Contract Document Appearance"
+msgstr "Compareixença del document contractual"
+
+msgctxt "model:contract.document.base,string:"
+msgid "Contract Document Base"
+msgstr "Base del document contractual"
+
+msgctxt "model:contract.document.base.appearance,string:"
+msgid "Contract Document Base Appearance"
+msgstr "Compareixença de la base contractual"
+
+msgctxt "model:contract.document.base.clause,string:"
+msgid "Contract Document Base Clause"
+msgstr "Clàusula de la base contractual"
+
+msgctxt "model:contract.document.base.party,string:"
+msgid "Contract Document Base Party"
+msgstr "Tercer de la base contractual"
+
+msgctxt "model:contract.document.base.statement,string:"
+msgid "Contract Document Base Statement"
+msgstr "Declaració de la base contractual"
+
+msgctxt "model:contract.document.clause,string:"
+msgid "Contract Document Clause"
+msgstr "Clàusula del document contractual"
+
+msgctxt "model:contract.document.contact,string:"
+msgid "Contract Document Contact"
+msgstr "Contacte del document contractual"
+
+msgctxt "model:contract.document.contact.role,string:"
+msgid "Contract Document Contact Role"
+msgstr "Rol del contacte del document contractual"
+
+msgctxt "model:contract.document.manifest,string:"
+msgid "Contract Document Manifest"
+msgstr "Manifest del document contractual"
+
+msgctxt "model:contract.document.party,string:"
+msgid "Contract Document Party"
+msgstr "Tercer del document contractual"
+
+msgctxt "model:contract.generate.start,string:"
+msgid "Contract Generate Start"
+msgstr "Inici de la generació del contracte"
+
+msgctxt "model:contract.generate.start.appearance,string:"
+msgid "Contract Generate Start Appearance"
+msgstr "Compareixença per generar el contracte"
+
+msgctxt "model:contract.generate.start.attachment,string:"
+msgid "Contract Generate Start Attachment"
+msgstr "Adjunt per generar el contracte"
+
+msgctxt "model:contract.generate.start.clause,string:"
+msgid "Contract Generate Start Clause"
+msgstr "Clàusula per generar el contracte"
+
+msgctxt "model:contract.generate.start.contact,string:"
+msgid "Contract Generate Start Contact"
+msgstr "Contacte per generar el contracte"
+
+msgctxt "model:contract.generate.start.party,string:"
+msgid "Contract Generate Start Party"
+msgstr "Tercer per generar el contracte"
+
+msgctxt "model:contract.generate.start.statement,string:"
+msgid "Contract Generate Start Statement"
+msgstr "Declaració per generar el contracte"
+
+msgctxt "model:contract.line.type,string:"
+msgid "Contract Line Type"
+msgstr "Tipus de línia de contracte"
+
+msgctxt "wizard_button:contract.generate,start,end:"
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgctxt "wizard_button:contract.generate,start,generate:"
+msgid "Generate"
+msgstr "Genera"
